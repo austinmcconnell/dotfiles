@@ -10,15 +10,14 @@ Only runs when libraries are missing. Does nothing once installed.
 import json
 import os
 import subprocess
+import sys
 
 import sublime
 
-# mdpopups: st3-* tags are for Python 3.8, untagged 5.x are for 3.13+
-# lsp_utils: v3.4.0+ .whl releases support both 3.8 and 3.13
 _LIBRARIES = {
     'mdpopups': {
         'repo': 'facelessuser/sublime-markdown-popups',
-        'tag_prefix': 'st3-',
+        'tag_prefix': None,
     },
     'lsp_utils': {
         'repo': 'sublimelsp/lsp_utils',
@@ -28,7 +27,8 @@ _LIBRARIES = {
 
 
 def _lib_path():
-    return os.path.join(os.path.dirname(sublime.packages_path()), 'Lib', 'python38')
+    python_tag = f'python{sys.version_info.major}{sys.version_info.minor}'
+    return os.path.join(os.path.dirname(sublime.packages_path()), 'Lib', python_tag)
 
 
 def _is_installed(name):
