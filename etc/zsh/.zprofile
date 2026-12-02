@@ -4,6 +4,13 @@
 #
 
 #
+# Local overrides
+#
+
+# Login shells (Sublime's env capture) skip .zshrc, so load machine-local env here too.
+[[ -f "$HOME/.extra/.env" ]] && source "$HOME/.extra/.env"
+
+#
 # Editors
 #
 
