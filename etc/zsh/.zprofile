@@ -16,6 +16,7 @@ export VISUAL="${VISUAL:-vim}"
 
 # Set the list of directories that zsh searches for commands.
 path=(
+    $FNM_PATH/aliases/default/bin(N)
     $HOME/{,s}bin(N)
     /opt/{homebrew,local}/{,s}bin(N)
     /opt/homebrew/opt/ruby/bin(N)
